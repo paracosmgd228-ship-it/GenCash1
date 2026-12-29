@@ -205,9 +205,12 @@ public class MainCommands implements CommandExecutor {
                 plugin.getDataManager().getBans().put(targetName.toLowerCase(), new BanEntry(targetName, reason, sender.getName(), -1L));
                 Player online = Bukkit.getPlayerExact(targetName);
                 if (online != null) {
-                                   online.kick(net.kyori.adventure.text.Component.text("§c§lZOSTAŁEŚ ZBANOWANY!\n§7Powód: §f" + reason));
-§7Powód: §f" + reason));
+                   Player online = Bukkit.getPlayerExact(targetName);
+                if (online != null) {
+                    online.kick(net.kyori.adventure.text.Component.text("§c§lZOSTAŁEŚ ZBANOWANY!\n§7Powód: §f" + reason));
                 }
+                Bukkit.broadcast(net.kyori.adventure.text.Component.text("§c§l[BAN] §f" + targetName + " §7został zbanowany przez §e" + sender.getName() + " §7(" + reason + ")"));
+
                 Bukkit.broadcast(net.kyori.adventure.text.Component.text("§c§l[BAN] §f" + targetName + " §7został zbanowany przez §e" + sender.getName() + " §7(" + reason + ")"));
                 return true;
             }
