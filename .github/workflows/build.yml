@@ -2,10 +2,9 @@ name: build
 
 on:
   push:
-    branches: ["**"]
-    paths:
-      - "**"
+    branches: [ "main" ]
   workflow_dispatch:
+
 
 jobs:
   build:
