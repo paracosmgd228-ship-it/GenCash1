@@ -37,27 +37,19 @@ public class GameListener implements Listener {
     public GameListener(GenCashPlugin plugin) {
         this.plugin = plugin;
     }
-
     @EventHandler
     public void onPreLogin(AsyncPlayerPreLoginEvent e) {
         BanEntry ban = plugin.getDataManager().getBans().get(e.getName().toLowerCase());
         if (ban != null && !ban.isExpired()) {
             e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_BANNED,
                     net.kyori.adventure.text.Component.text(
-                            "§c§lZOSTAŁEŚ ZBANOWANY NA SERWERZE GENCASH!
-
-" +
-                            "§7Powód: §f" + ban.reason() + "
-" +
+                            "§c§lZOSTAŁEŚ ZBANOWANY NA SERWERZE GENCASH!\n\n" +
+                            "§7Powód: §f" + ban.reason() + "\n" +
                             "§7Admin: §e" + ban.adminName()
                     ));
         }
     }
 
-    @EventHandler
-    public void onJoin(PlayerJoinEvent e) {
-        Player p = e.getPlayer();
-        plugin.getDataManager().getData(p);
         plugin.getRankManager().applyPermissions(p);
         plugin.getScoreboardManager().update(p);
 
